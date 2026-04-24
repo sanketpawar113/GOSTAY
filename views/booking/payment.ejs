@@ -1,0 +1,227 @@
+<%- layout("/layouts/boilerplate") %>
+
+<div class="container py-4 py-md-5">
+
+<!-- Header -->
+<div class="text-center mb-5">
+
+<h2 class="fw-bold">
+Complete Your Booking
+</h2>
+
+<p class="text-muted mb-0">
+Review your stay details and pay at hotel
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Left Summary -->
+<div class="col-lg-8">
+
+<!-- Hotel Card -->
+<div class="bg-white rounded-5 shadow-sm p-4 mb-4">
+
+<div class="row g-4 align-items-center">
+
+<div class="col-md-4">
+
+<img
+src="<%= listing.image.url %>"
+class="w-100 rounded-4"
+style="height:220px;object-fit:cover;"
+alt="Hotel Image">
+
+</div>
+
+<div class="col-md-8">
+
+<h3 class="fw-bold mb-2">
+<%= listing.title %>
+</h3>
+
+<p class="text-muted mb-2">
+<i class="fa-solid fa-location-dot text-danger me-2"></i>
+<%= listing.location %>, <%= listing.country %>
+</p>
+
+<p class="mb-2">
+<i class="fa-solid fa-star text-warning me-2"></i>
+4.8 Excellent Stay
+</p>
+
+<p class="text-muted mb-0">
+Hosted by <%= listing.owner ? listing.owner.username : "Owner" %>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Stay Details -->
+<div class="bg-white rounded-5 shadow-sm p-4 mb-4">
+
+<h4 class="fw-bold mb-4">
+Stay Details
+</h4>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<p class="small text-muted mb-1">
+Check In
+</p>
+
+<h6 class="fw-bold">
+<%= new Date(checkIn).toDateString() %>
+</h6>
+
+</div>
+
+<div class="col-md-4">
+
+<p class="small text-muted mb-1">
+Check Out
+</p>
+
+<h6 class="fw-bold">
+<%= new Date(checkOut).toDateString() %>
+</h6>
+
+</div>
+
+<div class="col-md-4">
+
+<p class="small text-muted mb-1">
+Guests
+</p>
+
+<h6 class="fw-bold">
+<%= guests %> Guest(s)
+</h6>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Payment Info -->
+<div class="bg-success-subtle rounded-5 p-4 border border-success">
+
+<h5 class="fw-bold text-success mb-3">
+<i class="fa-solid fa-money-bill-wave me-2"></i>
+Offline Payment Available
+</h5>
+
+<p class="mb-0 text-muted">
+You don't need to pay online now.  
+Pay directly at hotel reception during check-in.
+</p>
+
+</div>
+
+</div>
+
+<!-- Right Price Card -->
+<div class="col-lg-4">
+
+<div
+class="bg-white rounded-5 shadow-sm p-4 booking-card">
+
+<h4 class="fw-bold mb-4">
+Price Summary
+</h4>
+
+<div class="d-flex justify-content-between mb-3">
+
+<span>
+₹<%= listing.price.toLocaleString("en-IN") %> × <%= nights %> night(s)
+</span>
+
+<span>
+₹<%= roomPrice.toLocaleString("en-IN") %>
+</span>
+
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+
+<span>
+Taxes & Fees
+</span>
+
+<span>
+₹<%= tax.toLocaleString("en-IN") %>
+</span>
+
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+
+<span>Total</span>
+
+<span class="text-danger">
+₹<%= totalPrice.toLocaleString("en-IN") %>
+</span>
+
+</div>
+
+<form
+action="/listings/<%= listing._id %>/bookings"
+method="POST">
+
+<input type="hidden" name="checkIn" value="<%= checkIn %>">
+<input type="hidden" name="checkOut" value="<%= checkOut %>">
+<input type="hidden" name="guests" value="<%= guests %>">
+
+<button
+class="btn btn-danger w-100 rounded-pill py-2 fw-semibold">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+<p class="small text-muted text-center mt-3 mb-0">
+Pay at hotel • No advance payment
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.booking-card{
+position:sticky;
+top:120px;
+z-index:1;
+}
+
+@media(max-width:991px){
+
+.booking-card{
+position:static;
+top:0;
+margin-top:20px;
+}
+
+}
+
+body{
+background:#f8f9fa;
+}
+
+</style>

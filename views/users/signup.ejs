@@ -1,0 +1,204 @@
+<%- layout("/layouts/boilerplate") %>
+
+<!-- Simple Sign Up Page -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+
+      <h2 class="mb-3">
+        <i class="bi bi-airplane-fill text-primary"></i>
+        Sign Up for GO-TRAVEL
+      </h2>
+
+      <p class="text-muted">
+        Create your account and start exploring the world!
+      </p>
+
+      <form method="post" action="/signup" novalidate class="needs-validation">
+
+        <!-- Signup As -->
+        <div class="mb-3">
+
+          <label class="form-label">Signup As</label>
+
+          <select name="role" class="form-select" id="roleSelect">
+
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+
+          </select>
+
+        </div>
+
+        <!-- Admin Secret Code -->
+        <div class="mb-3" id="adminCodeBox" style="display:none;">
+
+          <label class="form-label">Admin Secret Code</label>
+
+          <input
+            type="password"
+            name="adminCode"
+            class="form-control"
+            placeholder="Only for admin signup"
+          >
+
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+
+          <label for="username" class="form-label">
+            <i class="bi bi-person-fill"></i> Username
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            required
+          >
+
+          <div class="invalid-feedback">
+            Please enter a username.
+          </div>
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+
+          <label for="email" class="form-label">
+            <i class="bi bi-envelope-fill"></i> Email address
+          </label>
+
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+          >
+
+          <div id="emailHelp" class="form-text">
+            We'll never share your email with anyone else.
+          </div>
+
+          <div class="invalid-feedback">
+            Please enter a valid email.
+          </div>
+
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3 position-relative">
+
+          <label for="password" class="form-label">
+            <i class="bi bi-lock-fill"></i> Password
+          </label>
+
+          <div class="input-group">
+
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              id="togglePassword"
+            >
+              <i class="bi bi-eye"></i>
+            </button>
+
+          </div>
+
+          <div class="invalid-feedback">
+            Password is required.
+          </div>
+
+        </div>
+
+        <!-- Checkbox -->
+        <div class="mb-3 form-check">
+
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="checkbox"
+            required
+          >
+
+          <label class="form-check-label" for="checkbox">
+            I agree to the Terms & Conditions
+          </label>
+
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary w-100">
+
+          <i class="bi bi-person-plus-fill"></i>
+          Sign Up
+
+        </button>
+
+        <!-- Extra Links -->
+        <div class="mt-3 text-center">
+
+          <p>
+            Already have an account?
+            <a href="/login">Login here</a>
+          </p>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+
+  // Show Admin Code only when Admin selected
+  const roleSelect = document.getElementById("roleSelect");
+  const adminCodeBox = document.getElementById("adminCodeBox");
+
+  roleSelect.addEventListener("change", function () {
+
+    if (this.value === "admin") {
+      adminCodeBox.style.display = "block";
+    } else {
+      adminCodeBox.style.display = "none";
+    }
+
+  });
+
+  // Toggle Password
+  const togglePassword = document.getElementById("togglePassword");
+  const password = document.getElementById("password");
+
+  togglePassword.addEventListener("click", function () {
+
+    const type =
+      password.getAttribute("type") === "password"
+        ? "text"
+        : "password";
+
+    password.setAttribute("type", type);
+
+    this.innerHTML =
+      type === "password"
+        ? '<i class="bi bi-eye"></i>'
+        : '<i class="bi bi-eye-slash"></i>';
+
+  });
+
+</script>

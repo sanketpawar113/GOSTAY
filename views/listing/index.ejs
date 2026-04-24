@@ -1,0 +1,77 @@
+<%- layout("/layouts/boilerplate") %>
+
+ <div class="filters">
+
+<% const icons = [
+{icon:"fa-fire", label:"Trending"},
+{icon:"fa-bed", label:"Rooms"},
+{icon:"fa-mountain-city", label:"Cities"},
+{icon:"fa-mountain", label:"Mountains"},
+{icon:"fa-chess-rook", label:"Castles"},
+{icon:"fa-snowman", label:"Arctic"},
+{icon:"fa-tree", label:"Camping"},
+{icon:"fa-cow", label:"Farms"},
+{icon:"fa-person-swimming", label:"Pools"}
+]; %>
+
+<% for(let f of icons){ %>
+
+<a
+href="/listings?category=<%= f.label %>"
+class="filter text-decoration-none text-dark"
+>
+
+<i class="fa-solid <%= f.icon %>"></i>
+
+<p><%= f.label %></p>
+
+</a>
+
+<% } %>
+
+<div class="taxswitch form-switch">
+<input class="form-check-input" type="checkbox" id="switchCheckDefault">
+<label class="form-check-label">Show tax</label>
+</div>
+
+</div>
+
+    <!-- LISTINGS GRID -->
+    <!-- LISTINGS GRID -->
+    <div class="listings-grid">
+
+      <% for (let listing of allListings) { %>
+
+        <a href="/listings/<%= listing._id %>" class="listing">
+
+          <img src="<%= listing.image.url %>" alt="Listing" class="listing-img">
+
+          <div class="like-btn">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+
+          <div class="listing-info">
+
+            <div class="listing-title">
+              <%= listing.title %>
+            </div>
+
+            <div class="listing-location">
+              <i class="fa-solid fa-location-dot text-danger"></i>
+              <%= listing.location %>
+            </div>
+
+            <div class="listing-price">
+              ₹<%= listing.price.toLocaleString("en-IN") %> / night
+                <span class="tax-info"> +18% GST</span>
+            </div>
+
+          </div>
+
+        </a>
+
+        <% } %>
+
+    </div>
+
+    </script>
