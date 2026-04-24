@@ -1,0 +1,149 @@
+body{
+background:#f4f6fb;
+font-family:Poppins,sans-serif;
+}
+
+/* Sidebar */
+.admin-sidebar{
+background:#111827;
+min-height:100vh;
+padding:30px 20px;
+border-radius:0 25px 25px 0;
+}
+
+.admin-sidebar h3{
+color:#fff;
+font-weight:700;
+margin-bottom:30px;
+}
+
+.admin-sidebar a{
+display:block;
+padding:12px 15px;
+margin-bottom:10px;
+border-radius:12px;
+text-decoration:none;
+color:#d1d5db;
+transition:0.3s;
+font-weight:500;
+}
+
+.admin-sidebar a:hover{
+background:#ff385c;
+color:#fff;
+}
+
+/* Content */
+.admin-content{
+padding:35px;
+}
+
+/* Cards */
+.admin-card{
+background:#fff;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.06);
+text-align:center;
+transition:0.3s;
+}
+
+.admin-card:hover{
+transform:translateY(-5px);
+}
+
+.admin-card h2{
+font-weight:700;
+margin-top:10px;
+}
+
+/* Table */
+.admin-table{
+background:#fff;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+overflow-x:auto;
+}
+
+.admin-table table{
+width:100%;
+}
+
+.admin-table th{
+padding:15px;
+font-size:14px;
+color:#666;
+border-bottom:1px solid #eee;
+}
+
+.admin-table td{
+padding:15px;
+font-size:15px;
+border-bottom:1px solid #f1f1f1;
+}
+
+/* Buttons */
+.btn-admin{
+border:none;
+padding:8px 14px;
+border-radius:10px;
+font-size:14px;
+font-weight:600;
+}
+
+.btn-delete{
+background:#ef4444;
+color:#fff;
+}
+
+.btn-confirm{
+background:#10b981;
+color:#fff;
+}
+
+.btn-delete:hover{
+background:#dc2626;
+}
+
+.btn-confirm:hover{
+background:#059669;
+}
+
+/* Badges */
+.badge-status{
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:600;
+}
+
+.pending{
+background:#fef3c7;
+color:#92400e;
+}
+
+.confirmed{
+background:#d1fae5;
+color:#065f46;
+}
+
+.cancelled{
+background:#fee2e2;
+color:#991b1b;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.admin-sidebar{
+min-height:auto;
+border-radius:0;
+margin-bottom:20px;
+}
+
+.admin-content{
+padding:20px;
+}
+
+}

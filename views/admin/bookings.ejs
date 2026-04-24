@@ -1,0 +1,83 @@
+<%- layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+<h2 class="fw-bold mb-4">Booking Requests</h2>
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+<tr>
+<th>User</th>
+<th>Hotel</th>
+<th>Status</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% allBookings.forEach(item => { %>
+
+<tr>
+
+<td><%= item.user.username %></td>
+
+<td><%= item.listing.title %></td>
+
+<td>
+<%= item.status %>
+</td>
+
+<td>
+₹<%= item.totalPrice %>
+</td>
+
+<td>
+
+<% if(item.status === "Pending"){ %>
+
+<div class="d-flex gap-2">
+
+<form method="POST"
+action="/admin/bookings/<%= item._id %>/approve?_method=PUT">
+
+<button class="btn btn-success btn-sm">
+Approve
+</button>
+
+</form>
+
+<form method="POST"
+action="/admin/bookings/<%= item._id %>/reject?_method=PUT">
+
+<button class="btn btn-danger btn-sm">
+Reject
+</button>
+
+</form>
+
+</div>
+
+<% } else { %>
+
+<span class="text-muted">Done</span>
+
+<% } %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
