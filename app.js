@@ -18,17 +18,18 @@ const dashboardRoute = require("./routes/dashboard");
 const adminRoute = require("./routes/admin");
 
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
 // ===================== DATABASE URL =====================
-const DB_URL = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/GOTRAVEL";
+const DB_URL =
+  process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/GOTRAVEL";
 
 if (!DB_URL) {
-  console.log("❌ MongoDB URL not found in .env");
+  console.log("❌ MongoDB URL not found");
   process.exit(1);
 }
 
@@ -36,7 +37,7 @@ if (!DB_URL) {
 async function main() {
   try {
     await mongoose.connect(DB_URL);
-    console.log("✅ MongoDB Atlas Connected Successfully");
+    console.log("✅ MongoDB Connected Successfully");
   } catch (err) {
     console.log("❌ MongoDB Connection Error:", err);
   }
@@ -55,11 +56,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));
 
+// ===================== TRUST PROXY (Render) =====================
+app.set("trust proxy", 1);
+
 // ===================== SESSION STORE =====================
 const store = MongoStore.create({
   mongoUrl: DB_URL,
   crypto: {
-    secret: process.env.SECRET,
+    secret: process.env.SECRET || "mysupersecret",
   },
   touchAfter: 24 * 3600,
 });
@@ -77,6 +81,7 @@ const sessionOptions = {
     expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
   },
 };
 
@@ -114,7 +119,7 @@ app.use((req, res, next) => {
 
 // ===================== ERROR HANDLER =====================
 app.use((err, req, res, next) => {
-  let { status = 500, message = "Something went wrong" } = err;
+  let { status = 500 } = err;
   res.status(status).render("listing/error.ejs", { err });
 });
 
